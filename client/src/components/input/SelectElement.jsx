@@ -5,26 +5,30 @@ import { Controller, useFormContext } from "react-hook-form";
 const SelectElement = ({
   name,
   label,
+  placeholder = "Select an option",
   options = [],
   disabled = false,
-  placeholder = "Select an option",
+  rules = { required: true },
 }) => {
   const { control } = useFormContext();
 
   return (
     <Controller
-      control={control}
       name={name}
-      rules={{
-        required: true,
-        setValueAs: (value) => (value ? Number(value) : undefined),
-      }}
+      control={control}
+      rules={rules}
       render={({ field, fieldState }) => (
         <div className="space-y-1">
           {label && (
-            <label className="block text-sm font-medium">{label}</label>
+            <label
+              htmlFor={name}
+              className="block text-sm font-medium text-gray-700"
+            >
+              {label}
+            </label>
           )}
           <select
+            id={name}
             {...field}
             disabled={disabled}
             className="w-full border p-2 rounded disabled:bg-gray-100"
@@ -32,17 +36,16 @@ const SelectElement = ({
             <option value="">{placeholder}</option>
             {options.map((option) => (
               <option
-                key={option.id || option.name || option}
-                value={option.id || option.name || option}
+                key={option.id || option.value || option}
+                value={option.id || option.value || option}
               >
-                {option.name || option}
+                {option.name || option.label || option}
               </option>
             ))}
           </select>
-
           {fieldState.error && (
             <p className="text-red-500 text-xs mt-1">
-              {fieldState.error.message || "This field is required"}
+              {fieldState.error.message}
             </p>
           )}
         </div>
