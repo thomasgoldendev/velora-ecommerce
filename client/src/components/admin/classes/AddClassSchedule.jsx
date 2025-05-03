@@ -1,4 +1,4 @@
-import { classScheduleSchema } from "@/lib/schema";
+import { scheduleSchema } from "@/lib/schema";
 import { useScheduleMutation } from "@/hooks/useClass";
 import { FormSheet } from "@/components/form/FormSheet";
 import { SelectElement } from "@/components/input/SelectElement";
@@ -30,7 +30,7 @@ const AddClassSchedule = ({ open, setOpen, defaultDateTime }) => {
       loading={isPending}
       state={initialState}
       action={mutateAsync}
-      schema={classScheduleSchema}
+      schema={scheduleSchema}
       title="Create Class Schedule"
     >
       <SelectCalendarElement name="date" label="Event Date" />
