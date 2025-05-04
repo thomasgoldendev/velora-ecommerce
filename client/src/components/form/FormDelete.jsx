@@ -6,7 +6,7 @@ import {
   DialogDescription,
   DialogClose,
 } from "@/components/ui/dialog";
-import { Trash2 } from "lucide-react";
+import { Play, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SubmitLoading } from "@/components/ui/SubmitLoading";
 
@@ -15,6 +15,7 @@ const FormDelete = ({
   description,
   icon = true,
   onDelete,
+  text = "delete",
   loading = false,
 }) => {
   return (
@@ -24,13 +25,18 @@ const FormDelete = ({
           <button
             type="button"
             className="text-red-500 hover:text-red-700 transition"
-          >
-            <Trash2 className="w-4 h-4" />
-          </button>
+          ></button>
         ) : (
-          <Button variant="destructive" type="button">
-            <Trash2 className="w-4 h-4" />
-            <span>Delete</span>
+          <Button
+            variant={text === "delete" ? "destructive" : "primary"}
+            type="button"
+          >
+            {text !== "delete" ? (
+              <Play className="w-4 h-4" />
+            ) : (
+              <Trash2 className="w-4 h-4" />
+            )}
+            <span>{text}</span>
           </Button>
         )}
       </DialogTrigger>
