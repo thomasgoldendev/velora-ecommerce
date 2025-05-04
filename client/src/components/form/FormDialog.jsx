@@ -12,7 +12,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { SubmitLoading } from "@/components/ui/SubmitLoading";
 import { SubmitButton } from "@/components/form/SubmitButton";
 import { useState, useCallback, useMemo, useEffect } from "react";
-import { Pencil } from "lucide-react";
+import { Pencil, PlusCircle } from "lucide-react";
 
 export function FormDialog({
   title,
@@ -20,9 +20,10 @@ export function FormDialog({
   schema,
   action,
   children,
+  icon = true,
   resourceId = null,
   loading = false,
-  icon = true,
+  update = true,
   shouldReset = true,
 }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -81,17 +82,24 @@ export function FormDialog({
         onOpenChange={(open) => (!open ? handleCancel() : setIsOpen(open))}
       >
         <DialogTrigger asChild>
-          {icon ? (
-            <button
-              type="button"
-              className="text-primary hover:text-blue-600 transition"
-            >
-              <Pencil className="w-4 h-4" />
-            </button>
+          {update ? (
+            icon ? (
+              <button
+                type="button"
+                className="text-primary hover:text-blue-600 transition"
+              >
+                <Pencil className="w-4 h-4" />
+              </button>
+            ) : (
+              <Button variant="destructive" type="button">
+                <Pencil className="w-4 h-4" />
+                <span>Update</span>
+              </Button>
+            )
           ) : (
             <Button variant="destructive" type="button">
-              <Pencil className="w-4 h-4" />
-              <span>Update</span>
+              <PlusCircle />
+              <span>{text}</span>
             </Button>
           )}
         </DialogTrigger>
