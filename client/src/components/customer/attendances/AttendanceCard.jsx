@@ -1,25 +1,26 @@
 import {
-  CalendarIcon,
   ClockIcon,
   UserIcon,
-  CheckCircleIcon,
   XCircleIcon,
+  CalendarIcon,
+  CheckCircleIcon,
 } from "lucide-react";
-import { format, parseISO } from "date-fns";
 import { Badge } from "@/components/ui/badge";
+import { format, parseISO, isBefore } from "date-fns";
 import { Card, CardTitle } from "@/components/ui/card";
+import { ReviewClass } from "./ReviewClass";
 
 export const AttendanceCard = ({ attendance }) => {
   const {
     class: classData,
     instructor,
-    fullname,
     date,
     startHour,
     startMinute,
     status,
     checkedAt,
     verified,
+    reviewed,
   } = attendance;
 
   const formattedDate = format(parseISO(date), "EEEE, dd MMM yyyy");
@@ -27,6 +28,11 @@ export const AttendanceCard = ({ attendance }) => {
     startMinute
   ).padStart(2, "0")}`;
   const checkedTime = checkedAt ? format(parseISO(checkedAt), "HH:mm") : "-";
+
+  const classEndTime = new Date(parseISO(date));
+  classEndTime.setHours(startHour + 1, startMinute);
+
+  const showReviewButton = isBefore(classEndTime, new Date()) && !reviewed;
 
   return (
     <Card className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 shadow-sm border border-border bg-card">
@@ -67,11 +73,9 @@ export const AttendanceCard = ({ attendance }) => {
         >
           {status.toUpperCase()}
         </Badge>
-
         <div className="text-xs text-muted-foreground">
           Checked at: <span className="font-medium">{checkedTime}</span>
         </div>
-
         <div className="flex items-center gap-1 text-xs">
           {verified ? (
             <CheckCircleIcon className="text-green-600 w-4 h-4" />
@@ -81,7 +85,9 @@ export const AttendanceCard = ({ attendance }) => {
           <span className={verified ? "text-green-600" : "text-red-600"}>
             {verified ? "Verified" : "Not Verified"}
           </span>
-        </div>
+        </div>{" "}
+        {/* Tombol Review */}
+        {showReviewButton && <ReviewClass cls={classData} />}
       </div>
     </Card>
   );
