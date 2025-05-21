@@ -1,4 +1,4 @@
-const NoTransactionResult = ({ search }) => {
+export const NoTransactionResult = ({ search }) => {
   return (
     <div className="text-center py-16 text-muted-foreground">
       <h3 className="text-lg font-semibold">No transactions found</h3>
@@ -10,5 +10,3 @@ const NoTransactionResult = ({ search }) => {
     </div>
   );
 };
-
-export default NoTransactionResult;
