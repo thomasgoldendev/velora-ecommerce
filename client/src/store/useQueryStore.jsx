@@ -11,7 +11,9 @@ export const useQueryStore = create((set) => ({
   maxPrice: null,
   category: "",
   rating: null,
+  range: "daily",
 
+  setRange: (val) => set({ range: val }),
   setRating: (val) => set({ rating: val }),
   setCategory: (val) => set({ category: val }),
   setMinPrice: (val) => set({ minPrice: val }),
@@ -39,5 +41,6 @@ export const useQueryStore = create((set) => ({
       maxPrice: null,
       category: "",
       rating: null,
+      range: "daily",
     }),
 }));
