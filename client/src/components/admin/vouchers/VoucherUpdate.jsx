@@ -1,3 +1,4 @@
+import { discountOptions } from "@/lib/constant";
 import { createVoucherSchema } from "@/lib/schema";
 import { useVoucherMutation } from "@/hooks/useVouchers";
 import { SwitchElement } from "@/components/input/SwitchElement";
@@ -8,21 +9,24 @@ import { InputDateElement } from "@/components/input/InputDateElement";
 import { InputNumberElement } from "@/components/input/InputNumberElement";
 import { InputTextareaElement } from "@/components/input/InputTextareaElement";
 
-const discountTypeOptions = [
-  { label: "Fixed", value: "fixed" },
-  { label: "Percentage", value: "percentage" },
-];
-
 const VoucherUpdate = ({ voucher }) => {
-  const { createVoucher } = useVoucherMutation();
+  const { updateVoucher } = useVoucherMutation();
+
+  const handleUpdateVoucher = ({ id, data }) => {
+    const payload = {
+      ...data,
+      expiredAt: data.expiredAt ? new Date(data.expiredAt).toISOString() : null,
+    };
+    updateVoucher.mutateAsync({ id, data: payload });
+  };
 
   return (
     <FormUpdateDialog
       state={voucher}
       title="Update Voucher"
       schema={createVoucherSchema}
-      loading={createVoucher.isPending}
-      action={({ id, ...data }) => createVoucher.mutateAsync({ id, data })}
+      action={handleUpdateVoucher}
+      loading={updateVoucher.isPending}
     >
       <InputTextElement
         name="code"
@@ -33,12 +37,12 @@ const VoucherUpdate = ({ voucher }) => {
         maxLength={200}
         name="description"
         label="Description"
-        placeholder="e.g. Diskon 50% untuk semua kelas"
+        placeholder="e.g. Diskon 50% for all classes"
       />
       <SelectElement
         name="discountType"
         label="Discount Type"
-        options={discountTypeOptions}
+        options={discountOptions}
         placeholder="Select discount type"
       />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -58,7 +62,6 @@ const VoucherUpdate = ({ voucher }) => {
         mode="future"
         name="expiredAt"
         label="Expiration Date"
-        placeholder="YYYY-MM-DD"
       />
       <SwitchElement name="isReusable" label="Allow multiple usage?" />
     </FormUpdateDialog>
