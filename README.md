@@ -1,4 +1,4 @@
-![thumbnail](./client/public/happyshop-thumbnail.png)
+![thumbnail](./public/happyshop-thumbnail.png)
 
 # 🛒 ShopHub – Fullstack E-commerce Platform
 
