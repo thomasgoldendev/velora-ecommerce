@@ -3,7 +3,7 @@ import axios from "axios";
 import * as auth from "./auth";
 
 export const publicInstance = axios.create({
-  baseURL: import.meta.env.VITE_API_SERVICES, // https://happyshop-api.ahmadfiqrioemry.com/api
+  baseURL: import.meta.env.VITE_API_SERVICES,
   withCredentials: true,
   headers: {
     "X-API-Key": import.meta.env.VITE_API_KEY,
@@ -21,6 +21,7 @@ export const authInstance = axios.create({
 authInstance.interceptors.response.use(
   (response) => response,
   async (error) => {
+    console.log("Refreshing token...");
     const originalRequest = error.config;
 
     if (
