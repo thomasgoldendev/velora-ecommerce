@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: ./Dockerfile
-    container_name: ecommerce_app
+    container_name: velora_app
     ports:
       - "5002:5002"
     expose:
@@ -12,10 +12,10 @@ services:
       - .env
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.ecommerce.rule=Host(`happyshop-api.ahmadfiqrioemry.com`)"
-      - "traefik.http.services.ecommerce.loadbalancer.server.port=5002"
-      - "traefik.http.routers.ecommerce.entrypoints=websecure"
-      - "traefik.http.routers.ecommerce.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.velora.rule=Host(`api.velora.local`)"
+      - "traefik.http.services.velora.loadbalancer.server.port=5002"
+      - "traefik.http.routers.velora.entrypoints=websecure"
+      - "traefik.http.routers.velora.tls.certresolver=letsencrypt"
 
     healthcheck:
       test:

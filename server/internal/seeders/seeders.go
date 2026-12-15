@@ -23,11 +23,11 @@ func SeedUsers(db *gorm.DB) {
 
 	adminUser := models.User{
 		ID:       uuid.New(),
-		Email:    "admin@shop.com",
+		Email:    "admin@velora.shop",
 		Password: string(password),
 		Role:     "admin",
 		Profile: models.Profile{
-			Fullname: "Happy Shop Admin",
+			Fullname: "Velora Admin",
 			Avatar:   "https://api.dicebear.com/6.x/initials/svg?seed=Admin",
 		},
 	}
@@ -42,7 +42,7 @@ func SeedUsers(db *gorm.DB) {
 		last := lastNames[rand.Intn(len(lastNames))]
 		fullname := fmt.Sprintf("%s %s", first, last)
 		seed := strings.ToLower(strings.ReplaceAll(fullname, " ", "_"))
-		email := fmt.Sprintf("customer%02d@shop.com", i)
+		email := fmt.Sprintf("customer%02d@velora.shop", i)
 		gender := genders[rand.Intn(len(genders))]
 
 		customer := models.User{
@@ -1379,11 +1379,11 @@ func SeedReviews(db *gorm.DB) {
 
 	// Ambil 5 customer pertama berdasarkan email
 	customerEmails := []string{
-		"customer01@shop.com",
-		"customer02@shop.com",
-		"customer03@shop.com",
-		"customer04@shop.com",
-		"customer05@shop.com",
+		"customer01@velora.shop",
+		"customer02@velora.shop",
+		"customer03@velora.shop",
+		"customer04@velora.shop",
+		"customer05@velora.shop",
 	}
 	if err := db.Where("email IN ?", customerEmails).Find(&customers).Error; err != nil {
 		log.Println("❌ Failed to fetch customers for reviews:", err)
@@ -1581,7 +1581,7 @@ func SeedCustomerTransactions(db *gorm.DB) {
 				Tax:             tax,
 				VoucherDiscount: voucher,
 				AmountToPay:     amount,
-				PaymentLink:     "https://www.ahmadfiqrioemry.com",
+				PaymentLink:     "https://velora.shop/payments/demo",
 				CreatedAt:       time.Now().AddDate(0, 0, -day),
 				UpdatedAt:       time.Now().AddDate(0, 0, -day),
 				Items: []models.OrderItem{

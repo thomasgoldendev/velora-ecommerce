@@ -1,19 +1,13 @@
-import {
-  FaGithub,
-  FaLinkedin,
-  FaTwitter,
-  FaInstagram,
-  FaEnvelope,
-} from "react-icons/fa";
-
 const Footer = () => {
   return (
     <footer className="bg-background border-t text-muted-foreground mt-8">
-      <div className="section py-10 grid gap-8 grid-cols-1 md:grid-cols-4 ">
+      <div className="section py-10 grid gap-8 grid-cols-1 md:grid-cols-3">
         {/* Brand & Slogan */}
         <div>
-          <h2 className="text-xl font-bold text-primary">Ecommerce</h2>
-          <p className="text-sm mt-2">
+          <a href="/" className="inline-block">
+            <img src="/logo.png" alt="Velora" className="h-9 w-auto" />
+          </a>
+          <p className="text-sm mt-3">
             Discover the best deals and shop your favorite products with ease.
           </p>
         </div>
@@ -35,11 +29,6 @@ const Footer = () => {
             <li>
               <a href="/about" className="hover:text-primary">
                 About Us
-              </a>
-            </li>
-            <li>
-              <a href="/contact" className="hover:text-primary">
-                Contact
               </a>
             </li>
           </ul>
@@ -65,55 +54,10 @@ const Footer = () => {
             </button>
           </form>
         </div>
-
-        {/* Social Media */}
-        <div>
-          <h3 className="text-base font-semibold mb-2">Connect with Us</h3>
-          <div className="flex space-x-4 mt-2">
-            <a
-              href="https://github.com/yourusername"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xl hover:text-primary transition"
-            >
-              <FaGithub />
-            </a>
-            <a
-              href="https://linkedin.com/in/yourusername"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xl hover:text-primary transition"
-            >
-              <FaLinkedin />
-            </a>
-            <a
-              href="https://twitter.com/yourusername"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xl hover:text-primary transition"
-            >
-              <FaTwitter />
-            </a>
-            <a
-              href="https://instagram.com/yourusername"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xl hover:text-primary transition"
-            >
-              <FaInstagram />
-            </a>
-            <a
-              href="mailto:info@example.com"
-              className="text-xl hover:text-primary transition"
-            >
-              <FaEnvelope />
-            </a>
-          </div>
-        </div>
       </div>
 
       <div className="text-center text-xs text-muted-foreground mt-6 py-4 border-t">
-        &copy; {new Date().getFullYear()} Ecommerce. Built with ReactJS & Go.
+        &copy; {new Date().getFullYear()} Velora. All rights reserved.
       </div>
     </footer>
   );

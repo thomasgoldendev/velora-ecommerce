@@ -55,7 +55,10 @@ const InvoicePage = () => {
           </div>
         )}
 
-        <h2 className="text-2xl font-bold text-center mb-6">INVOICE</h2>
+        <div className="flex items-center justify-between border-b pb-4 mb-6">
+          <img src="/logo.png" alt="Velora" className="h-9 w-auto" />
+          <h2 className="text-2xl font-bold">INVOICE</h2>
+        </div>
 
         {/* Header Info */}
         <div className="mb-6 text-sm space-y-1">

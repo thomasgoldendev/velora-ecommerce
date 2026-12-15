@@ -17,11 +17,11 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
-// ECOMMERCE APP SERVER
+// VELORA E-COMMERCE SERVER
 // VERSION: 1.2.0
 // DEPLOYMENT: docker-compose
 // PORT: 5002
-// DESCRIPTION: This is a server for an ecommerce system that handles user registration, product management, and payment processing.
+// DESCRIPTION: Backend API server for Velora handling user authentication, product management, orders, and payment processing.
 
 func main() {
 	utils.LoadEnv()
@@ -42,7 +42,7 @@ func main() {
 
 		c.JSON(http.StatusOK, gin.H{
 			"status":    "success",
-			"message":   "Welcome to ecommerce API",
+			"message":   "Welcome to Velora API",
 			"version":   "1.5.0",
 			"ip":        c.ClientIP(),
 			"userAgent": c.GetHeader("User-Agent"),

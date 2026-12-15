@@ -48,16 +48,16 @@ func (s *authService) SendOTP(email string) error {
 		}
 		return errors.New("email already registered")
 	}
-	subject := "One-Time Password (OTP) xxxxx"
+	subject := "Velora — One-Time Password (OTP)"
 	otp := utils.GenerateOTP(6)
-	body := fmt.Sprintf("Your OTP code is %s", otp)
+	body := fmt.Sprintf("Your Velora OTP code is %s", otp)
 
 	err = utils.SendEmail(subject, email, otp, body)
 	if err != nil {
 		return errors.New("failed to send email")
 	}
 
-	err = config.RedisClient.Set(config.Ctx, "ecommerce_app:otp:"+email, otp, 5*time.Minute).Err()
+	err = config.RedisClient.Set(config.Ctx, "velora:otp:"+email, otp, 5*time.Minute).Err()
 	return err
 }
 
@@ -66,7 +66,7 @@ func (s *authService) Logout(refreshToken string) error {
 }
 
 func (s *authService) VerifyOTP(email, otp string) error {
-	savedOtp, err := config.RedisClient.Get(config.Ctx, "ecommerce_app:otp:"+email).Result()
+	savedOtp, err := config.RedisClient.Get(config.Ctx, "velora:otp:"+email).Result()
 	if err != nil {
 		return errors.New("otp expired or invalid")
 	}
@@ -75,7 +75,7 @@ func (s *authService) VerifyOTP(email, otp string) error {
 		return errors.New("invalid OTP code")
 	}
 
-	config.RedisClient.Del(config.Ctx, "ecommerce_app:otp:"+email)
+	config.RedisClient.Del(config.Ctx, "velora:otp:"+email)
 	return nil
 }
 

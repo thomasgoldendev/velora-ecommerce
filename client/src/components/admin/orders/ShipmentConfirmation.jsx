@@ -68,6 +68,7 @@ export const ShipmentConfirmation = ({ data }) => {
           >
             {/* Label Title */}
             <div className="text-center mb-4">
+              <img src="/logo.png" alt="Velora" className="h-7 w-auto mx-auto mb-2" />
               <h2 className="text-lg font-bold">Shipping Label</h2>
               <p className="text-sm text-muted-foreground">
                 {formatDateTime(data.createdAt)}

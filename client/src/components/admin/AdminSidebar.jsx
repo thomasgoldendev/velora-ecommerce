@@ -116,7 +116,9 @@ const AdminSidebar = () => {
     <Sidebar>
       <SidebarContent className="px-4 space-y-4 text-sm text-gray-700">
         <SidebarHeader className="mb-4 py-2">
-          <img src="/logo.png" />
+          <Link to="/admin/dashboard" className="inline-flex items-center">
+            <img src="/logo.png" alt="Velora" className="h-9 w-auto object-contain" />
+          </Link>
         </SidebarHeader>
 
         <SidebarMenu className="space-y-1">
@@ -171,7 +173,7 @@ const AdminSidebar = () => {
                   {user?.fullname || "Admin"}
                 </span>
                 <span className="text-xs text-muted-foreground truncate">
-                  {user?.email || "admin@gmail.com"}
+                  {user?.email || "admin@velora.shop"}
                 </span>
               </div>
             </div>
